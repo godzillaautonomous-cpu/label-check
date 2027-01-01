@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Label check</title>
+<meta name="claude:search" content="A phone tool for food shopping. A person photographs or pastes a product's ingredient list and gets a skip, look closer or clears verdict, with reasons, covering artificial colors, GMO ingredients, risky additives and additives banned or limited in other countries. Includes an editable watch list and recent checks. Deep plum header with tomato, squash and leaf verdict colors. Similar to a food scanner or ingredient checker app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#47183f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0d1b);--ink:light-dark(#2a1027,#f6eaf3);--soft:light-dark(#f6eff4,#301a2d);--mute:light-dark(#6d5069,#c6a9c0);--line:light-dark(#dccbd8,#52334d);--plum:#47183f;--skip:#c92a17;--look:#f4b71c;--clear:#1d7a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--plum);color:#fff}header>div,main{max-width:680px;margin:auto;padding-inline:18px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0;padding:20px 0 12px}h2{font-size:22px;line-height:1.15;margin:30px 0 8px}h3{font-size:17px;line-height:1.3;margin:0}p{margin:0 0 10px}
+nav{display:flex;gap:4px}nav button{background:none;color:#fff;border:0;border-bottom:4px solid transparent;padding:0 12px;border-radius:0}nav button[aria-current]{border-color:var(--look);font-weight:700}
+button,.btn{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:inherit;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible,input:focus-visible+.shot{outline:3px solid var(--look);outline-offset:2px}
+main{padding-block:18px 60px}
+.shot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:210px;background:var(--plum);color:#fff;border-radius:18px;font-size:22px;font-weight:800;cursor:pointer;width:100%;border:0;text-align:center;padding:16px}
+.shot small{font-size:15px;font-weight:400;max-width:30ch}.shot svg{width:64px}
+.file{position:absolute;opacity:0;width:1px;height:1px}
+.main{background:var(--plum);color:#fff;border-color:var(--plum);font-weight:700;width:100%}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:inherit;resize:vertical}
+label.f{display:block;font-weight:700;margin:20px 0 6px}.tick{display:flex;align-items:center;gap:10px;min-height:44px}.tick input{width:22px;height:22px;accent-color:#8b3a7e;flex:none}
+#msg{margin:12px 0;font-weight:500}#msg:empty{display:none}
+.v{border-radius:18px;padding:22px 20px;color:#fff}.v b{display:block;font-size:42px;line-height:1.05;font-weight:800}.v p{margin:8px 0 0}
+.avoid,.clear,.unknown{color:#fff}.avoid{background:var(--skip)}.check{background:var(--look);color:#2a1027}.clear{background:var(--clear)}.unknown{background:#5d4a5a}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item p{margin:4px 0 0}.top{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.pill{flex:none;font-size:13px;font-weight:700;border-radius:20px;padding:2px 10px}
+.hit,.mute{color:var(--mute);font-size:15px}.ab{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:15px;margin-top:8px!important}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.row>*{flex:1 1 150px}
+.hist{width:100%;justify-content:space-between;gap:12px;margin-top:8px;text-align:start}
+#reader{border-radius:14px;overflow:hidden;margin-top:12px}summary{min-height:44px;cursor:pointer;font-weight:700;display:flex;align-items:center}
+</style></head><body>
+<header><div><h1>Label check</h1><nav aria-label="Sections"><button id="tab-scan">Check</button><button id="tab-list">Watch list</button><button id="tab-past">Recent</button></nav></div></header>
+<main>
+<section id="scan">
+  <div id="start">
+    <div id="photoBox"><input class="file" type="file" id="photo" accept="image/*" capture="environment"><label class="shot" for="photo"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M6 18V6h12M46 6h12v12M58 46v12H46M18 58H6V46M18 22h28M18 32h28M18 42h16"/></svg>Photograph the ingredients<small>Fill the frame with the ingredient list, flat and in focus</small></label></div>
+    <div id="barBox" hidden><button class="shot" id="bar"><svg viewBox="0 0 64 64" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M8 12v40M18 12v40M26 12v40M38 12v40M46 12v40M56 12v40"/></svg>Scan a barcode<small>Looks the product up in Open Food Facts</small></button><div id="reader"></div>
+      <label class="f" for="code">Or type the barcode</label><div class="row" style="margin-top:0"><input id="code" inputmode="numeric" autocomplete="off" style="font:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:inherit"><button id="look">Look up</button></div></div>
+    <p id="msg" role="status"></p><button id="stop" hidden>Stop</button>
+    <label class="f" for="text">Or paste the ingredients</label><textarea id="text" placeholder="Wheat flour, sugar, palm oil, Red 40…"></textarea>
+    <label class="tick"><input type="checkbox" id="s-organic">USDA Organic seal</label>
+    <label class="tick"><input type="checkbox" id="s-nonGmo">Non-GMO Project seal</label>
+    <label class="tick"><input type="checkbox" id="s-bioengineered">Says “bioengineered”</label>
+    <button class="main" id="go">Check ingredients</button>
+  </div>
+  <div id="result" hidden></div>
+</section>
+<section id="list" hidden></section><section id="past" hidden></section>
+</main>
+<script src="rules.js"></script><script src="app.js"></script>
+</body></html>
