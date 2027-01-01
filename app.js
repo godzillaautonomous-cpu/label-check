@@ -126,7 +126,7 @@ async function lookup(code) {
 async function scanBar() {
   if (cam) return; $('bar').disabled = true;
   try {
-    if (!window.Html5Qrcode) await new Promise((ok, no) => document.head.append(el('script', { src: 'https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js', integrity: 'sha384-c9d8RFSL+u3exBOJ4Yp3HUJXS4znl9f+z66d1y54ig+ea249SpqR+w1wyvXz/lk+', crossOrigin: 'anonymous', onload: ok, onerror: no })));
+    if (!window.Html5Qrcode) await new Promise((ok, no) => document.head.append(el('script', { src: 'vendor/html5-qrcode.min.js', onload: ok, onerror: no })));
     const F = window.Html5QrcodeSupportedFormats; cam = new window.Html5Qrcode('reader', { formatsToSupport: [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E], verbose: false });
     let done = false; $('stop').hidden = false; say('Point the camera at the barcode.');
     await cam.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 260, height: 140 } }, async code => { if (done) return; done = true; await stopCam(); lookup(code); }, () => {});
